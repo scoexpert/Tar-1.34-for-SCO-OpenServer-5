@@ -37,7 +37,7 @@ extract with the stock tooling — this one is a chicken-and-egg case
 
 ```sh
 # On the SCO box:
-curl -LO https://github.com/tachytelic/Tar-1.34-for-SCO-OpenServer-5/releases/download/v1.0.0/tar-1.34-sco.tar.gz
+/usr/local/bin/curl -LO https://github.com/tachytelic/Tar-1.34-for-SCO-OpenServer-5/releases/download/v1.0.0/tar-1.34-sco.tar.gz
 gunzip -c tar-1.34-sco.tar.gz | /usr/bin/tar xf -
 mv install /usr/local/tar-1.34
 ln -s /usr/local/tar-1.34/bin/tar /usr/local/bin/gtar
