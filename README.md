@@ -25,9 +25,9 @@ when you're walking someone through a fresh-install bootstrap.
 
 ## Install
 
-> **Fresh SCO box?** Install [curl with TLS](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5)
+> **Fresh SCO box?** Install [curl with TLS](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5)
 > first. That's the only file that needs to be transferred to the box via
-> `scp`; after that, every release on tachytelic/* (including this
+> `scp`; after that, every release on scoexpert/* (including this
 > one) fetches over HTTPS from GitHub. See its README for the full
 > bootstrap chain.
 
@@ -37,7 +37,7 @@ extract with the stock tooling — this one is a chicken-and-egg case
 
 ```sh
 # On the SCO box:
-/usr/local/bin/curl -LO https://github.com/tachytelic/Tar-1.34-for-SCO-OpenServer-5/releases/download/v1.0.0/tar-1.34-sco.tar.gz
+/usr/local/bin/curl -LO https://github.com/scoexpert/Tar-1.34-for-SCO-OpenServer-5/releases/download/v1.0.0/tar-1.34-sco.tar.gz
 gunzip -c tar-1.34-sco.tar.gz | /usr/bin/tar xf -
 mv install /usr/local/tar-1.34
 ln -s /usr/local/tar-1.34/bin/tar /usr/local/bin/gtar
@@ -150,12 +150,12 @@ license — see [LICENSE](LICENSE).
 
 ## See also
 
-- [curl-7.88.1 for SCO](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5)
+- [curl-7.88.1 for SCO](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5)
   — the natural first-install on a fresh SCO box; brings HTTPS + the CA
   bundle.
-- [Python 3.6.15 for SCO](https://github.com/tachytelic/Python-3.6.15-for-SCO-OpenServer-5),
-  [Lua 5.4.7 for SCO](https://github.com/tachytelic/Lua-5.4.7-for-SCO-OpenServer-5),
-  [rsync 3.2.7 for SCO](https://github.com/tachytelic/rsync-3.2.7-for-SCO-OpenServer-5)
+- [Python 3.6.15 for SCO](https://github.com/scoexpert/Python-3.6.15-for-SCO-OpenServer-5),
+  [Lua 5.4.7 for SCO](https://github.com/scoexpert/Lua-5.4.7-for-SCO-OpenServer-5),
+  [rsync 3.5.2 for SCO](https://github.com/scoexpert/rsync-3.5.2-for-SCO-OpenServer-5)
   — sibling builds.
 - [More SCO OpenServer 5 binaries](https://scoexpert.com/guides/sco-openserver-5-binaries/)
   — bash, lzop, wget, … plus notes on running these systems day to day.
