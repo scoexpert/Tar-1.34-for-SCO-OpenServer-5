@@ -31,13 +31,48 @@ when you're walking someone through a fresh-install bootstrap.
 > one) fetches over HTTPS from GitHub. See its README for the full
 > bootstrap chain.
 
+### As a native package
+
+`tar-1.34-vols.tar.gz` on the
+[releases page](https://github.com/scoexpert/Tar-1.34-for-SCO-OpenServer-5/releases)
+is a **VOLs distribution**, the format OpenServer's own `custom`(ADM) and
+Software Manager install.
+
+Unpack it and copy the three `VOL.000.*` files to the SCO box, into any
+directory, then:
+
+```sh
+/etc/custom -i -z /tmp/tar-vols -p Scoexpert:TAR
+gtar --version       # -> tar (GNU tar) 1.34
+```
+
+It installs to `/opt/K/Scoexpert/TAR/1.34/` and makes the binary public as
+`/usr/local/bin/gtar`, with the manual page at
+`/usr/local/share/man/man1/tar.1`. The info files are installed but not
+exported, because `share/info/dir` is a shared index that would collide with
+the next package to ship one; read them with
+`info -f /opt/K/Scoexpert/TAR/1.34/share/info/tar.info`.
+
+Because it is registered software, you also get:
+
+```sh
+/etc/custom -p Scoexpert:TAR -l          # every file it owns
+/etc/custom -p Scoexpert:TAR -v strict   # verify mode, owner, size, checksum
+/etc/custom -p Scoexpert:TAR -r          # remove it, symlinks included
+```
+
+`custom` lives at `/etc/custom` and is not on the default `PATH` in a
+non-login shell, so use the full path in scripts.
+
+### By hand
+
 The release tarball is **~420 KB**. Fetch it directly on the SCO box and
 extract with the stock tooling — this one is a chicken-and-egg case
 (you don't have `gtar` yet), so we use `gunzip | /usr/bin/tar`:
 
 ```sh
 # On the SCO box:
-/usr/local/bin/curl -LO https://github.com/scoexpert/Tar-1.34-for-SCO-OpenServer-5/releases/download/v1.0.0/tar-1.34-sco.tar.gz
+/usr/local/bin/curl -LO https://github.com/scoexpert/Tar-1.34-for-SCO-OpenServer-5/releases/download/v1.1.0/tar-1.34-sco.tar.gz
 gunzip -c tar-1.34-sco.tar.gz | /usr/bin/tar xf -
 mv install /usr/local/tar-1.34
 ln -s /usr/local/tar-1.34/bin/tar /usr/local/bin/gtar
@@ -132,12 +167,13 @@ patches/
   tar-1.34-sco.patch        2 patches, ~20 lines
 
 build.sh                    Native-build script (run on SCO)
+vols/build-vols.sh          Builds the VOLs package (run on SCO)
 LICENSE                     MIT (covers patches + build script only)
 README.md                   This file
 ```
 
-The prebuilt 420 KB tarball ships via the **[Releases](../../releases)**
-page, not via clone bloat.
+The prebuilt tarball and the built VOL files ship via the
+**[Releases](../../releases)** page, not via clone bloat.
 
 ## License
 

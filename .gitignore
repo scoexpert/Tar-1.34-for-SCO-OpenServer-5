@@ -6,8 +6,10 @@ tar-1.34.tar.gz
 # Build output
 install/
 
-# The prebuilt tarball ships via GitHub Releases, not via clone bloat
+# The prebuilt tarball and the built VOLs images ship via GitHub Releases,
+# not via clone bloat
 prebuilt/*.tar.gz
+vols/VOL.000.*
 
 # Editor / OS
 *.swp
